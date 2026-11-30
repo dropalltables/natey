@@ -1,10 +1,10 @@
 Security Policy
 
-viruus.zip welcomes responsible security research. If you believe you've found a vulnerability, we ask that you report it to us before disclosing it publicly.
+natey.me welcomes responsible security research. If you believe you've found a vulnerability, please report it before disclosing it publicly.
 
 How to Report
 
-Email hello@viruus.zip with a description of the issue, steps to reproduce, and any relevant screenshots or proof of concept. Please encrypt sensitive reports using our PGP key, linked in our security.txt.
+Email natey@natey.me with a description of the issue, steps to reproduce, and any relevant screenshots or proof of concept. Please encrypt sensitive reports using the PGP key linked in security.txt.
 
 What We Ask
 
@@ -21,4 +21,4 @@ What We Promise
 
 Scope
 
-This policy applies to services hosted on viruus.zip and its subdomains. Third-party services we use are out of scope.
+This policy applies to services hosted on natey.me and its subdomains. Third-party services we use are out of scope.

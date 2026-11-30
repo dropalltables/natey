@@ -35,7 +35,7 @@ ignoreErrors = ["error-disable-taxonomy"]
 
 [[menu.links]]
   name = "atproto"
-  url = "https://pds.ls/at://did:web:www.viruus.zip"
+  url = "https://pds.ls/at://did:web:natey.me"
   weight = 20
 
 [[menu.links]]
