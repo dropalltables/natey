@@ -2,6 +2,7 @@
 date = '2026-07-15T12:42:59-07:00'
 draft = false
 title = 'On Finding Vulnerabilities in the Kernel, and Automating it'
+aliases = ['/how-the-west-was-won/']
 +++
 tl;dr i built a filtering engine called patchless to find likely (patched but not in distros) vulnerabilities in the linux kernel git repository. https://patchless.natey.sh
 

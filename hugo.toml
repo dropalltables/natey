@@ -10,7 +10,7 @@ title = "natey hecht"
 capitalizeListTitles = false
 author = "natey hecht"
 copyright = "Copyright © 2026, natey hecht."
-languageCode = "en-US"
+locale = "en-US"
 
 # Generate a nice robots.txt for SEO
 enableRobotsTXT = true

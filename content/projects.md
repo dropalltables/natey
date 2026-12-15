@@ -12,18 +12,10 @@ i send out a newsletter sometimes with new projects - [subscribe here](/stuff)
 
 a filtering engine for unpropagated kernel security patches
 
-**[catprinter](https://github.com/dropalltables/catprinter)**
+**[fritospy](https://fritospy.natey.sh)**
 
-a web ui for a reverse engineered aliexpress thermal printer
+a geolocation tool for photos that works without metadata and can sometimes achieve street-level accuracy
 
-**[cdp](https://github.com/dropalltables/cdp)**
+**[aeolus](/contact?message=test)** (private for now)
 
-deploy to coolify with one command
-
-**[hackathonstore](https://github.com/dropalltables/hackathonstore)**
-
-an inventory management system for hardware hackathons
-
-**[sixdegreesofhackclub](https://github.com/dropalltables/sixdegreesofhackclub)**
-
-a full map of over 34k channel links in the hack club slack workspace
+a clean-room (because i never got access) clone of https://enhancedradar.com's enterprise product that runs off of 100% free apis.
