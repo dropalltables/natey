@@ -1,0 +1,11 @@
+<ul class="post-list">
+  {{- range . }}
+  <li>
+    {{- with .Date }}{{ if not .IsZero }}{{ partial "date.html" . }}{{ end }}{{ end }}
+    <span>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Description }} <span class="description">{{ . }}</span>{{ end }}
+    </span>
+  </li>
+  {{- end }}
+</ul>

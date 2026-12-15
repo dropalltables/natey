@@ -1,0 +1,3 @@
+{{- range first 1 (where site.RegularPages "Section" "words").ByDate.Reverse }}
+<p class="labeled"><span>latest</span><span><a href="{{ .RelPermalink }}">{{ .Title }}</a> {{ partial "date.html" .Date }}</span></p>
+{{- end }}

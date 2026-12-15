@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="flow">
+  <h1>#{{ .Title }}</h1>
+  {{- partial "post-list.html" .Pages }}
+  <p><a href="/words/">all words</a></p>
+</div>
+{{ end }}

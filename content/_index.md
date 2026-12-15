@@ -1,12 +1,15 @@
 +++
 title = "home"
-menu = "main"
-weight = 1
 +++
 #### about
-i make [things](/projects). i'm in [sf](https://en.wikipedia.org/wiki/San_Francisco) learning and building [cool stuff](/stuff).
+i'm 15, in the [bay area](https://en.wikipedia.org/wiki/San_Francisco_Bay_Area). i make [things](/projects/)!
 
-#### random
-- my username's [origin](https://xkcd.com/327/)
-- <a href="#" class="cards-trigger">get a membership card</a>
-- if for some reason you need my public ssh key it is [here](https://github.com/dropalltables.keys)
+{{< now >}}building [fritospy](https://fritospy.natey.sh){{< /now >}}
+
+{{< latest >}}
+
+#### projects
+{{< projects >}}
+
+#### newsletter
+{{< subscribe >}}

@@ -1,90 +1,59 @@
-# Base URL used when generating links to your pages
-# Set to the URL for your site
-baseURL = "https://natey.me"
-
-# The name of this wonderful theme ;-).
-theme = 'hugo-bearblog'
-
-# Basic metadata configuration for your blog.
-title = "natey hecht"
-capitalizeListTitles = false
-author = "natey hecht"
-copyright = "Copyright © 2026, natey hecht."
+baseURL = "https://natey.me/"
 locale = "en-US"
-
-# Generate a nice robots.txt for SEO
+title = "natey hecht"
+copyright = "Copyright © 2026, natey hecht."
+capitalizeListTitles = false
 enableRobotsTXT = true
-
-# Generate "Bearblog"-like URLs !only!, see https://bearblog.dev/.
 disableKinds = ["taxonomy"]
-ignoreErrors = ["error-disable-taxonomy"]
-[permalinks]
-  words = "/:slug/"
-  tags = "/words/:slug"
-  sandboxes = "/sandboxes/:slug/"
-
-[[menu.main]]
-  name = "contact"
-  url = "/contact"
-  weight = 60
-
-[[menu.links]]
-  name = "github"
-  url = "https://github.com/dropalltables"
-  weight = 10
-
-[[menu.links]]
-  name = "atproto"
-  url = "https://pds.ls/at://did:web:natey.me"
-  weight = 20
-
-[[menu.links]]
-  name = "rss"
-  url = "/words/index.xml"
-  weight = 30
 
 [params]
-  # The "description" of your website. This is used in the meta data of your generated html.
   description = "natey's website and blog"
-
-  # The path to your "favicon". This should be a square (at least 32px x 32px) png-file.
-  # Hint: It's good practise to also put a "favicon.ico"-file into your "static"-folder.
-  favicon = "images/favicon.png"
-
-  # These "images" are used for the structured data templates. This will show up, when
-  # services like Twitter or Slack want to generate a preview of a link to your site.
-  # See https://gohugo.io/templates/internal#twitter-cards and
-  # https://gohugo.io/templates/internal#open-graph.
   images = ["images/share.png"]
+  resender = "https://resender.natey.sh"
+  turnstileSiteKey = "0x4AAAAAACCIH6LE-pwfc-u6"
 
-  # Another "title" :-). This one is used as the site_name on the Hugo's internal
-  # opengraph structured data template.
-  # See https://ogp.me/ and https://gohugo.io/templates/internal#open-graph.
-  title = "natey hecht"
+[permalinks.page]
+  words = "/:slug/"
+  sandboxes = "/sandboxes/:slug/"
 
-  # This theme will, by default, inject a made-with-line at the bottom of the page.
-  # You can turn it off, but we would really appreciate if you don’t :-).
-  hideMadeWithLine = true
+[permalinks.term]
+  tags = "/words/:slug/"
 
-  # By default, if you want to read more than one blog post you have to always go
-  # back to the /blog page.
-  # By enabling this feature each blog post will have at the end a navigator
-  enablePostNavigator = true
+[menus]
+  [[menus.main]]
+    name = "home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "words"
+    pageRef = "/words"
+    weight = 20
+  [[menus.main]]
+    name = "projects"
+    pageRef = "/projects"
+    weight = 30
+  [[menus.main]]
+    name = "contact"
+    pageRef = "/contact"
+    weight = 40
 
-  # By default, this theme displays dates with a format like "02 Jan, 2006", but
-  # you can customize it by setting the `dateFormat` param in your site's config
-  # file. See [Hugo's Format function docs](https://gohugo.io/functions/format/)
-  # for details. An example TOML config that uses [ISO
-  # 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
-  # dateFormat = "2006-01-02"
+  [[menus.links]]
+    name = "github"
+    url = "https://github.com/dropalltables"
+    weight = 10
+  [[menus.links]]
+    name = "x"
+    url = "https://x.com/nateyhecht"
+    weight = 20
+  [[menus.links]]
+    name = "rss"
+    url = "/words/index.xml"
+    weight = 30
 
-# Configure markup highlighter to match "Bearblog" aesthetics, see
-# https://gohugo.io/configuration/markup/#highlight
 [markup]
-  [markup.highlight]
-    style = 'friendly'
-    lineNos = true
-    lineNumbersInTable = false
-    codeFences = true
   [markup.goldmark.renderer]
     unsafe = true
+  [markup.highlight]
+    noClasses = false
+    lineNos = true
+    lineNumbersInTable = false

@@ -1,0 +1,14 @@
+{{- /* Replaces :name.ext: with the image at assets/images/emojis/name.ext. Unknown names stay as text. */ -}}
+{{- $content := . }}
+{{- $names := slice }}
+{{- range findRESubmatch `:([\w-]+\.(?:gif|png|webp|jpg)):` $content }}
+  {{- $names = $names | append (index . 1) }}
+{{- end }}
+{{- range uniq $names }}
+  {{- $name := . }}
+  {{- with resources.Get (printf "images/emojis/%s" $name) }}
+    {{- $img := printf `<img src="%s" alt="%s" class="emoji">` .RelPermalink (strings.TrimSuffix (path.Ext $name) $name) }}
+    {{- $content = replace $content (printf ":%s:" $name) $img }}
+  {{- end }}
+{{- end }}
+{{- $content | safeHTML -}}

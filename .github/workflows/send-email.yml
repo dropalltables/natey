@@ -19,6 +19,13 @@ jobs:
       
       - name: Install pandoc
         run: sudo apt-get update && sudo apt-get install -y pandoc
+
+      - name: Install Hugo
+        env:
+          HUGO_VERSION: 0.172.2  # keep in step with HUGO_VERSION in the Cloudflare Pages project
+        run: |
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" | sudo tar -xz -C /usr/local/bin hugo
+          hugo version
       
       - name: Send email for new blog posts
         env:
@@ -55,6 +62,9 @@ jobs:
           
           EMAILS_SENT=0
           EMAILS_SKIPPED=0
+
+          # Permalinks come from Hugo, since a post's URL is built from its title, not its filename
+          PERMALINKS=$(hugo list all)
           
           # Process each changed file
           while IFS= read -r file; do
@@ -152,8 +162,13 @@ jobs:
             # Extract title (handle both quoted and unquoted)
             TITLE=$(echo "$FRONTMATTER" | grep "^title\s*=" | head -n 1 | sed 's/^title\s*=\s*//' | sed 's/^"\(.*\)"$/\1/' | sed "s/^'\(.*\)'$/\1/")
             DESCRIPTION=$(echo "$FRONTMATTER" | grep "^description\s*=" | head -n 1 | sed 's/^description\s*=\s*//' | sed 's/^"\(.*\)"$/\1/' | sed "s/^'\(.*\)'$/\1/")
-            POST_SLUG=$(basename "$file" .md)
-            POST_URL="https://natey.me/$POST_SLUG/"
+            POST_URL=$(printf '%s\n' "$PERMALINKS" | python3 -c 'import csv, sys; print(next((row["permalink"] for row in csv.DictReader(sys.stdin) if row["path"] == sys.argv[1]), ""))' "$file")
+            if [ -z "$POST_URL" ]; then
+              echo "  Error: Hugo has no permalink for $file"
+              echo ""
+              EMAILS_SKIPPED=$((EMAILS_SKIPPED + 1))
+              continue
+            fi
             POST_DATE=$(echo "$FRONTMATTER" | grep "^date\s*=" | head -n 1 | sed 's/^date\s*=\s*//' | sed 's/^"\(.*\)"$/\1/' | sed "s/^'\(.*\)'$/\1/")
             POST_DATE_ISO="$POST_DATE"
             POST_DATE_DISPLAY=$(date -d "$POST_DATE" "+%d %b, %Y" 2>/dev/null || echo "$POST_DATE")

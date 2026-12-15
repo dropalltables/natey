@@ -1,0 +1,17 @@
+<form id="contact-form" class="form" action="{{ site.Params.resender }}/contact" method="POST" novalidate data-form="contact" data-pending="sending..." data-success="sent!">
+  <div class="field">
+    <input type="text" name="name" placeholder="your name" aria-label="name" aria-describedby="contact-name-hint" autocomplete="name" required>
+    <span class="field-hint" id="contact-name-hint"></span>
+  </div>
+  <div class="field">
+    <input type="email" name="email" placeholder="your@email.com" aria-label="email" aria-describedby="contact-email-hint" autocomplete="email" required>
+    <span class="field-hint" id="contact-email-hint"></span>
+  </div>
+  <div class="field">
+    <textarea name="message" placeholder="your message" rows="4" aria-label="message" aria-describedby="contact-message-hint" required></textarea>
+    <span class="field-hint" id="contact-message-hint"></span>
+  </div>
+  <div class="cf-turnstile" data-sitekey="{{ site.Params.turnstileSiteKey }}"></div>
+  <button type="submit" id="contact-submit" disabled>send message</button>
+  <p class="form-status" role="status"></p>
+</form>

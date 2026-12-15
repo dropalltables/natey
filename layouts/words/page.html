@@ -1,0 +1,23 @@
+{{ define "main" }}
+<article class="flow">
+  <h1>{{ .Title }}</h1>
+  <p class="muted">{{ partial "date.html" .Date }}</p>
+  {{- partial "emojis.html" .Content }}
+  <footer class="flow">
+    <p class="muted">like this? i send out a newsletter sometimes - <a href="/stuff/">subscribe here</a>.</p>
+    {{- with .PrevInSection }}
+    <p class="labeled"><span>older</span><a href="{{ .RelPermalink }}" rel="prev">{{ .Title }}</a></p>
+    {{- end }}
+    {{- with .NextInSection }}
+    <p class="labeled"><span>newer</span><a href="{{ .RelPermalink }}" rel="next">{{ .Title }}</a></p>
+    {{- end }}
+    {{- with .GetTerms "tags" }}
+    <p class="tags">
+      {{- range . }}
+      <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+      {{- end }}
+    </p>
+    {{- end }}
+  </footer>
+</article>
+{{ end }}

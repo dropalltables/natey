@@ -1,0 +1,462 @@
+/* === Tokens === */
+:root {
+  color-scheme: light dark;
+
+  --width: 720px;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Departure Mono", monospace;
+  --font-mono: "Berkeley Mono", monospace;
+
+  --bg: #f8f7f4;
+  --text: #3c3c3c;
+  --heading: #262626;
+  --link: #ff7f11;
+  --visited: #acbfa4;
+  --muted: #888;
+  --rule: #8884;
+  --mark-bg: #e8e4d8;
+  --mark-text: #3c3c3c;
+
+  --field-bg: #e2e8ce;
+  --field-border: #acbfa4;
+  --field-focus: #8aaa7e;
+  --field-placeholder: #26262680;
+  --button-text: #262626;
+  --ok: #5a8a5a;
+  --error: #b44;
+  --error-bg: #e8d8d4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #262626;
+    --text: #e2e8ce;
+    --heading: #e2e8ce;
+    --mark-bg: #4a4742;
+    --mark-text: #f8f7f4;
+
+    --field-bg: #2a3a2a;
+    --field-border: #4a5e4a;
+    --field-focus: #6a8a6a;
+    --field-placeholder: #ffffff50;
+    --button-text: #e2e8ce;
+    --ok: #6a9a6a;
+    --error: #c66;
+    --error-bg: #3a2222;
+  }
+}
+
+/* === Fonts === */
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("/fonts/BerkeleyMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("/fonts/BerkeleyMono-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("/fonts/BerkeleyMono-Oblique.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Berkeley Mono";
+  src: url("/fonts/BerkeleyMono-Bold-Oblique.woff2") format("woff2");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* === Base === */
+html {
+  background: var(--bg);
+}
+
+body {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 20px;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.3;
+  color: var(--heading);
+}
+
+h1 { font-size: 1.5em; }
+h2 { font-size: 1.25em; }
+h3 { font-size: 1.1em; }
+h4, h5, h6 { font-size: 1em; }
+
+strong, b {
+  color: var(--heading);
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--bg);
+  background: var(--link);
+}
+
+time {
+  font-family: var(--font-mono);
+  font-size: 0.9375em;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+pre {
+  padding: 0.75rem;
+  overflow-x: auto;
+  line-height: 1.4;
+}
+
+blockquote {
+  margin-inline: 0;
+  padding-left: 20px;
+  border-left: 1px solid #999;
+  font-style: italic;
+  color: var(--heading);
+}
+
+mark {
+  background: var(--mark-bg);
+  color: var(--mark-text);
+}
+
+hr {
+  border: 0;
+  border-top: 1px dashed;
+}
+
+ul, ol {
+  padding-left: 1.5em;
+}
+
+ul {
+  list-style-type: "- ";
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.half-width {
+  width: 50%;
+}
+
+@media (max-width: 560px) {
+  .half-width {
+    width: 100%;
+  }
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.emoji {
+  display: inline-block;
+  height: 1em;
+  vertical-align: middle;
+}
+
+.footnotes {
+  font-size: 0.9em;
+}
+
+/* === Header === */
+header {
+  margin: 1.25rem 0 1.9375rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.5em;
+  font-weight: bold;
+  line-height: 1.3;
+  color: var(--heading);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+  margin-top: 1.375rem;
+  font-family: var(--font-display);
+}
+
+nav .nav-link {
+  color: var(--muted);
+}
+
+nav .nav-link:hover {
+  color: var(--bg);
+  background: var(--muted);
+}
+
+/* === Vertical rhythm ===
+   Children of .flow are spaced by --flow-space; headings get more room above
+   than below so they stay attached to what follows them. */
+.flow > * {
+  margin-block: 0;
+}
+
+.flow > * + * {
+  margin-top: var(--flow-space, 1rem);
+}
+
+.flow > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--flow-heading-space, 2rem);
+}
+
+.flow > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0.6875rem;
+}
+
+.flow > :is(h1, h2, h3, h4, h5, h6) + form {
+  margin-top: 0.875rem;
+}
+
+.flow > :first-child {
+  margin-top: 0;
+}
+
+.home {
+  --flow-space: 0.5rem;
+  --flow-heading-space: 1.875rem;
+}
+
+article.flow > footer {
+  --flow-space: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+/* === Post list === */
+.post-list {
+  padding: 0;
+  list-style: none;
+}
+
+.post-list li {
+  display: flex;
+  gap: 1rem;
+}
+
+.post-list time {
+  flex: 0 0 7.5rem;
+}
+
+.post-list a:visited {
+  color: var(--visited);
+}
+
+.post-list .description {
+  color: var(--muted);
+}
+
+.post-list .description::before {
+  content: "— ";
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.9em;
+}
+
+/* === Labeled rows (now, latest, older, newer) === */
+.labeled {
+  display: grid;
+  grid-template-columns: 4.5em 1fr;
+  gap: 0.5em;
+}
+
+.labeled > :first-child {
+  font-family: var(--font-display);
+  color: var(--muted);
+}
+
+.labeled time {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* === Projects === */
+.projects > div {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 1em;
+  padding: 0.5em 0;
+}
+
+.projects > div:first-child {
+  padding-top: 0;
+}
+
+.projects > div:last-child {
+  padding-bottom: 0;
+}
+
+.projects > div + div {
+  border-top: 1px dashed var(--rule);
+}
+
+.projects dt {
+  font-family: var(--font-display);
+}
+
+.projects dt small {
+  display: block;
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.projects dd {
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .projects > div {
+    grid-template-columns: 1fr;
+    gap: 0.25em;
+  }
+
+  .projects dt small {
+    display: inline;
+    margin-left: 0.5em;
+  }
+}
+
+/* === Forms === */
+.form > * + * {
+  margin-top: 0.5rem;
+}
+
+.form > .cf-turnstile {
+  margin-top: 1rem;
+}
+
+.form .field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.form input,
+.form textarea,
+.form button {
+  font-family: var(--font-display);
+  font-size: 0.85em;
+  color: var(--text);
+  background: var(--field-bg);
+  border: 2px solid var(--field-border);
+  border-radius: 4px;
+}
+
+.form input,
+.form textarea {
+  flex: 1 1 10rem;
+  max-width: 22.5rem;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form ::placeholder {
+  color: var(--field-placeholder);
+}
+
+.form :is(input, textarea):focus {
+  border-color: var(--field-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--field-border) 25%, transparent);
+}
+
+.form :is(input, textarea).valid {
+  border-color: var(--ok);
+}
+
+.form :is(input, textarea).invalid {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.form :is(input, textarea).invalid:focus {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--error) 25%, transparent);
+}
+
+.form button {
+  display: block;
+  padding: 4px 6px;
+  color: var(--button-text);
+  box-shadow: 2px 2px 0 var(--field-border);
+  cursor: pointer;
+}
+
+.form button:is(:hover, :active) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.field-hint {
+  font-family: var(--font-display);
+  font-size: 0.75em;
+  white-space: nowrap;
+  color: var(--error);
+}
+
+.field-hint:empty,
+.form-status:empty {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .field-hint {
+    flex-basis: 100%;
+  }
+}

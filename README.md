@@ -1,55 +1,45 @@
 # [natey.me](https://natey.me)
 
-My personal website and blog built with [Hugo](https://gohugo.io/) and the [hugo-bearblog](https://github.com/janraasch/hugo-bearblog/) theme, uses [resender](https://github.com/dropalltables/resender) for emails.
-
-## Setup
-
-1. Install Hugo:
-```bash
-brew install hugo
-```
-
-2. Clone this repository with submodules:
-```bash
-git clone --recurse-submodules https://github.com/dropalltables/natey.git
-```
+Personal site and blog, built with [Hugo](https://gohugo.io/). Newsletter and contact forms go through [resender](https://github.com/dropalltables/resender).
 
 ## Development
 
-Run the development server:
 ```bash
-hugo server -D
+brew install hugo
+hugo server -D        # http://localhost:1313, drafts included
+hugo                  # production build into public/
 ```
 
-The site will be available at `http://localhost:1313`
+Analytics only load in production builds.
 
-## Build
+## Writing
 
-Generate the static site:
 ```bash
-hugo
+hugo new content words/post-name.md   # new post, starts as a draft
+./datedooter.sh post-name             # set the post's date to now
 ```
 
-Output will be in the `public/` directory.
+Set `draft = false` and push to `main` to publish. A post's URL comes from its title, so changing the title moves the post; add the old path to `aliases` when that happens.
+
+Homepage pieces are shortcodes used in `content/_index.md`: `{{< now >}}`, `{{< latest >}}`, `{{< projects >}}` (from `data/projects.toml`), and `{{< subscribe >}}`. Custom emoji: `:wave.gif:` renders `assets/images/emojis/wave.gif`.
+
+## Email
+
+`.github/workflows/send-email.yml` runs on pushes to `main` that touch `content/words/`:
+
+| Change | Sent to |
+|---|---|
+| New post, `draft = false` | Production segment |
+| New or updated draft | Test segment, subject prefixed `[DRAFT]` |
+| Draft switched to `draft = false` | Production segment |
+| Edit to a published post | Nothing, unless the commit message contains `[[REPUBLISH file.md]]` |
+
+Renames and deletions send nothing. Secrets: `RESEND_API_KEY`, `RESEND_SEGMENT_ID`, `RESEND_TEST_SEGMENT_ID`.
 
 ## Deployment
 
-This site deploys to Cloudflare Pages using git hooks.
-
-## Email Automation
-
-New blog posts are automatically sent via Resend when pushed to main. Requires GitHub secrets: `RESEND_API_KEY` and `RESEND_SEGMENT_ID`.
-
-## Project Structure
-
-- `content/` - Site content (pages, blog posts)
-- `layouts/` - Custom layout overrides
-- `static/` - Static assets (images, fonts, CSS)
-- `themes/hugo-bearblog/` - Theme submodule
-- `hugo.toml` - Site configuration
+Cloudflare Pages builds with `hugo` into `public/`. The Hugo version is pinned by the `HUGO_VERSION` environment variable in the Pages project and in the email workflow; update both when upgrading Hugo locally.
 
 ## License
 
-This project is licensed under the GNU Affero General Public License v3.0
-
-Copyright © 2026, natey hecht
+[AGPL-3.0](LICENSE). Copyright © 2026, natey hecht.

@@ -1,0 +1,14 @@
+{{- with hugo.Data.projects.project }}
+<dl class="projects">
+  {{- range . }}
+  {{- $name := .name }}
+  <div>
+    <dt>
+      {{- with .url }}<a href="{{ . }}">{{ $name }}</a>{{ else }}{{ $name }}{{ end }}
+      {{- with .note }} <small>{{ . }}</small>{{ end -}}
+    </dt>
+    <dd>{{ with .description }}{{ $.Page.RenderString . }}{{ end }}</dd>
+  </div>
+  {{- end }}
+</dl>
+{{- end }}

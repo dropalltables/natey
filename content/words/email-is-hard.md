@@ -2,7 +2,7 @@
 title = "Email Is (Very) Hard"
 date = "2025-11-12T16:47:25-08:00"
 description = "My move from Loops to a custom-built Resend-based solution."
-draft = "false"
+draft = false
 tags = ["email","hugo","programming","js","html","css","web"]
 +++
 #### **TL;DR** I made replaced Loops with a custom resend-based solution. I opensourced it and called it [resender](https://github.com/dropalltables/resender).

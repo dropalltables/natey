@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="flow">
+  <h1>{{ .Title }}</h1>
+  {{- partial "emojis.html" .Content }}
+  {{- partial "post-list.html" .Pages }}
+</div>
+{{ end }}

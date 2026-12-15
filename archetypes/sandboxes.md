@@ -1,7 +1,5 @@
 +++
-title = "{{ replace .Name "-" " " | title }}"
+title = "{{ replace .File.ContentBaseName "-" " " | title }}"
 date = "{{ .Date }}"
-description = "an optional description"
+description = ""
 +++
-
-Sandbox content goes here.

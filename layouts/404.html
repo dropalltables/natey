@@ -1,20 +1,7 @@
-{{ define "title" }}
-  {{ if .Title }}{{ .Title }}{{ else }}404{{ end }}
-{{ end }}
-
 {{ define "main" }}
-<content>
-  {{ if .Content }}
-    {{- partial "process-emojis.html" .Content -}}
-  {{ else }}
-    {{ $page404 := .Site.GetPage "404" }}
-    {{ if $page404 }}
-      {{- partial "process-emojis.html" $page404.Content -}}
-    {{ else }}
-      <h1>404</h1>
-      <h2>ʕノ•ᴥ•ʔノ ︵ ┻━┻</h2>
-    {{ end }}
-  {{ end }}
-</content>
+<div class="flow">
+  <h1>page not found</h1>
+  <p>you have reached a small meadow, you feel slightly confused <strong><a href="/">exit the meadow?</a></strong></p>
+  <img src="/images/meadow.jpeg" alt="meadow" class="half-width">
+</div>
 {{ end }}
-

@@ -1,5 +1,4 @@
 +++
 title = "words"
-menu = "main"
-weight = 10
 +++
+i send out a newsletter sometimes - [subscribe here](/stuff/).

@@ -1,0 +1,16 @@
+[[project]]
+name = "patchless"
+url = "https://patchless.natey.sh"
+description = "a filtering engine for unpropagated kernel security patches"
+
+[[project]]
+name = "fritospy"
+url = "https://fritospy.natey.sh"
+note = "waitlist"
+description = "a geolocation tool for photos that works without metadata and can sometimes achieve street-level accuracy that i'll open source [eventually](/contact?message=access+to+fritospy+source?+my+use+case:)"
+
+[[project]]
+name = "aeolus"
+url = "/contact?message=access+to+aeolus?+my+use+case:"
+note = "private for now"
+description = "a clean-room (because i never got access) clone of https://enhancedradar.com's enterprise product that runs off of 100% free apis."

@@ -1,0 +1,10 @@
+<form id="stuff-form" class="form" action="{{ site.Params.resender }}/subscribe" method="POST" novalidate data-form="subscribe" data-pending="signing up..." data-success="check your email to confirm your subscription (check in spam!)">
+  <div class="field">
+    <input type="email" name="email" placeholder="your@email.com" aria-label="email" aria-describedby="stuff-email-hint" autocomplete="email" required>
+    <button type="submit" id="stuff-submit" disabled>signup</button>
+    <span class="field-hint" id="stuff-email-hint"></span>
+  </div>
+  <input type="hidden" name="audience" value="words">
+  <div class="cf-turnstile" data-sitekey="{{ site.Params.turnstileSiteKey }}" data-appearance="interaction-only"></div>
+  <p class="form-status" role="status"></p>
+</form>

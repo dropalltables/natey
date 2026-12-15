@@ -1,40 +1,26 @@
 #!/bin/bash
+# Sets a post's front matter date to now.
+# Usage: ./datedooter.sh <post-name>    (e.g. ./datedooter.sh email-is-hard)
+set -euo pipefail
 
-# datedooter.sh - Update words post timestamp to current time
-# Usage: ./datedooter.sh <post-name>
-# Example: ./datedooter.sh email-is-hard
-
-set -e
-
-if [ $# -eq 0 ]; then
-    echo "Usage: $0 <post-name>"
-    echo "Example: $0 email-is-hard"
-    exit 1
+if [ $# -ne 1 ]; then
+  echo "usage: $0 <post-name>" >&2
+  exit 1
 fi
 
-POST_NAME="$1"
-POST_FILE="content/words/${POST_NAME}.md"
-
-# Check if file exists
-if [ ! -f "$POST_FILE" ]; then
-    echo "Error: File '$POST_FILE' not found"
-    exit 1
+file="content/words/$1.md"
+if [ ! -f "$file" ]; then
+  echo "error: $file not found" >&2
+  exit 1
 fi
 
-# Generate current timestamp in ISO 8601 format with timezone
-# Format: 2025-11-11T19:18:11-08:00
-TIMESTAMP=$(date +"%Y-%m-%dT%H:%M:%S%z" | sed 's/\([+-][0-9][0-9]\)\([0-9][0-9]\)$/\1:\2/')
-
-echo "Updating timestamp in $POST_FILE"
-echo "New timestamp: $TIMESTAMP"
-
-# Update the date field in the frontmatter (macOS sed requires -i '' for in-place editing)
-if [[ "$OSTYPE" == "darwin"* ]]; then
-    # macOS
-    sed -i '' "s/^date = \".*\"$/date = \"$TIMESTAMP\"/" "$POST_FILE"
-else
-    # Linux
-    sed -i "s/^date = \".*\"$/date = \"$TIMESTAMP\"/" "$POST_FILE"
+# The date line must be inside the front matter, which starts on line 1 and ends at the next +++.
+if ! sed -n '2,/^+++$/p' "$file" | grep -q '^date = '; then
+  echo "error: no date line in the front matter of $file" >&2
+  exit 1
 fi
 
-echo "Done."
+timestamp=$(date +%Y-%m-%dT%H:%M:%S%z | sed -E 's/([+-][0-9]{2})([0-9]{2})$/\1:\2/')
+sed -i.bak -E "2,/^\+\+\+$/ s/^date = .*/date = \"$timestamp\"/" "$file"
+rm "$file.bak"
+echo "$file: date = \"$timestamp\""

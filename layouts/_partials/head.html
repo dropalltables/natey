@@ -1,0 +1,36 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+{{- partial "seo.html" . }}
+
+{{- $icon := resources.Get "images/favicon.png" }}
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ ($icon.Resize "192x192 png").RelPermalink }}" type="image/png">
+<link rel="apple-touch-icon" href="{{ ($icon.Resize "180x180 png").RelPermalink }}">
+{{- with site.GetPage "/words" }}
+  {{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{- end }}
+{{- end }}
+
+<link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{ (resources.Get "css/main.css" | minify).Content | safeCSS }}</style>
+{{- if strings.Contains .Content `class="chroma"` }}
+<style>{{ (resources.Get "css/syntax.css" | minify).Content | safeCSS }}</style>
+{{- end }}
+
+{{- if hugo.IsProduction }}
+{{ partial "analytics.html" . }}
+{{- end }}
+{{- with resources.Get "js/site.js" | minify | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- if or (.HasShortcode "contact-form") (.HasShortcode "subscribe") }}
+  {{- with resources.Get "js/forms.js" | minify | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{{- end }}
+{{- partial "ai-policy.html" . }}
